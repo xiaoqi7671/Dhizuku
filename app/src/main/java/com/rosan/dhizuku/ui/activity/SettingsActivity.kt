@@ -1,14 +1,9 @@
 package com.rosan.dhizuku.ui.activity
 
 import android.Manifest
-import android.annotation.SuppressLint
-import android.content.ActivityNotFoundException
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.os.PowerManager
-import android.provider.Settings
 import android.text.method.LinkMovementMethod
 import android.widget.TextView
 
@@ -37,7 +32,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.core.net.toUri
 import androidx.fragment.app.FragmentActivity
 
 import com.rosan.dhizuku.R
@@ -89,7 +83,6 @@ class SettingsActivity : FragmentActivity(), KoinComponent {
         ) { _: Boolean -> }
         requestUnlock()
         requestPostNotificationPermission()
-        requestIgnoreBatteryOptimization()
     }
 
     private fun requestUnlock() {
@@ -129,24 +122,6 @@ class SettingsActivity : FragmentActivity(), KoinComponent {
                 ) != PackageManager.PERMISSION_GRANTED
             ) {
                 stringLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
-    }
-
-    @SuppressLint("BatteryLife")
-    fun requestIgnoreBatteryOptimization() {
-        val powerManager = getSystemService(POWER_SERVICE) as PowerManager
-        if (!powerManager.isIgnoringBatteryOptimizations(packageName)) {
-            try {
-                startActivity(
-                    Intent(
-                        Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                        ("package:$packageName").toUri()
-                    )
-                )
-            } catch (_: ActivityNotFoundException) {
-                // Some TV and embedded system images omit this optional settings activity.
-                return
             }
         }
     }

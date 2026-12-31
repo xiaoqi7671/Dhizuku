@@ -95,6 +95,8 @@
     <string name="biometric_unavailable">No biometric or device credential is set up.\nSet a screen lock in system settings to use this feature.</string>
     <string name="hide_daemon_notification">Hide daemon notification</string>
     <string name="hide_daemon_notification_desc">Run without the persistent notification.\nAndroid may stop the service in the background, and Dhizuku may become unresponsive until it restarts.</string>
+    <string name="battery_optimization">Unrestricted battery usage</string>
+    <string name="battery_optimization_desc">Allow Dhizuku to keep running in the background without battery optimization.\nIf the system has no request page, battery optimization settings will be opened instead.</string>
 
     <!-- Service -->
     <string name="daemon_service_notification_title">Dhizuku Daemon</string>

@@ -33,11 +33,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation.NavController
 
 import com.rosan.dhizuku.R
+import com.rosan.dhizuku.data.common.util.BatteryOptimizationUtil
 import com.rosan.dhizuku.ui.theme.exclude
 
 import org.koin.androidx.compose.koinViewModel
@@ -56,6 +59,16 @@ fun SettingsPage(
     var showOwnershipDialog by remember { mutableStateOf(false) }
 
     var showBiometricDialog by remember { mutableStateOf(false) }
+
+    val context = LocalContext.current
+    var ignoringBatteryOptimization by remember {
+        mutableStateOf(BatteryOptimizationUtil.isIgnoringBatteryOptimizations(context))
+    }
+    LifecycleResumeEffect(Unit) {
+        ignoringBatteryOptimization =
+            BatteryOptimizationUtil.isIgnoringBatteryOptimizations(context)
+        onPauseOrDispose { }
+    }
 
     Scaffold(
         modifier = Modifier
@@ -178,6 +191,33 @@ fun SettingsPage(
                             Switch(
                                 checked = viewModel.state.daemonNotificationHidden,
                                 onCheckedChange = viewModel::setDaemonNotificationHidden
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    stringResource(R.string.battery_optimization),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    stringResource(R.string.battery_optimization_desc),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                            Switch(
+                                checked = ignoringBatteryOptimization,
+                                onCheckedChange = { checked ->
+                                    if (checked) {
+                                        BatteryOptimizationUtil.requestIgnoreBatteryOptimization(context)
+                                    } else {
+                                        BatteryOptimizationUtil.openBatteryOptimizationSettings(context)
+                                    }
+                                }
                             )
                         }
 

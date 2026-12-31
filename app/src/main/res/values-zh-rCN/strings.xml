@@ -67,6 +67,8 @@
     <string name="biometric_unavailable">未设置生物识别或设备凭据。\n请在系统设置中设置屏幕锁定以使用此功能。</string>
     <string name="hide_daemon_notification">隐藏守护进程通知</string>
     <string name="hide_daemon_notification_desc">在不显示常驻通知的情况下运行。\nAndroid 可能会在后台停止该服务，Dhizuku 在重新启动前可能无响应。</string>
+    <string name="battery_optimization">电池无限制</string>
+    <string name="battery_optimization_desc">允许 Dhizuku 在后台不受电池优化限制运行。\n如果系统没有提供授权页，将改为打开系统电池优化设置。</string>
     <string name="daemon_service_notification_title">Dhizuku 守护进程</string>
     <string name="daemon_service_notification_text">这是一个 Dhizuku 的通知，用于确保服务随时可用。</string>
     <string name="oss_licenses">开源许可证</string>
