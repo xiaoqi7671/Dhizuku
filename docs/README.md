@@ -15,6 +15,10 @@ English | [简体中文](README_zh_rCN.md) | [繁体中文](README_zh_Hant.md) |
 | [Terms of Use](TERMS.md) | [Privacy Policy](PRIVACY.md) |
 |-|-|
 
+## AI Assistance Notice
+
+Parts of the code, documentation, or fixes in this project were produced with the assistance of AI models in Doubao Work and reviewed by the maintainer before being committed. AI-assisted content may contain errors, omissions, or incompatibilities with specific devices or OS versions. Review the code, back up your data, and test in a recoverable environment before use. You use this project at your own risk.
+
 ## Introduction
 
 A tool for sharing DeviceOwner permissions with other applications.
